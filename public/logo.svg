@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background: Primary Blue Rounded Square -->
+  <rect x="0" y="0" width="512" height="512" rx="120" fill="#2563eb" />
+  
+  <!-- Icon: Stylized Car -->
+  <g transform="translate(56, 120) scale(0.8)">
+    <!-- Car Body -->
+    <path 
+      fill="#ffffff" 
+      d="M440,180L390,80H120L70,180H20V320H70V380H130V320H380V380H440V320H490V180H440ZM105,280C85.7,280,70,264.3,70,245S85.7,210,105,210S140,225.7,140,245S124.3,280,105,280ZM135,170L165,110H345L375,170H135ZM405,280C385.7,280,370,264.3,370,245S385.7,210,405,210S440,225.7,440,245S424.3,280,405,280Z" 
+    />
+    
+    <!-- Speed/Search Lines (Optional Accents) -->
+    <path 
+      fill="#ffffff" 
+      opacity="0.5" 
+      d="M-20,130 H-100 V150 H-20 Z M-40,180 H-140 V200 H-40 Z" 
+    />
+  </g>
+</svg>

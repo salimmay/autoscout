@@ -11,6 +11,9 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "AutoScout - Find Your Next Car",
   description: "The best car deals across the web.",
+  icons: {
+    icon: "/logo.svg",
+  },
 };
 
 export default function RootLayout({
