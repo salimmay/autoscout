@@ -1,0 +1,6 @@
+# AutoScout is an aggregator.
+# We do not own the content indexed on /car/ pages.
+
+User-agent: *
+Allow: /
+Disallow: /api/

@@ -1,65 +1,98 @@
-import Image from "next/image";
+import SearchBar from "@/components/domain/SearchBar";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Star } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex flex-col min-h-screen">
+      
+      {/* Hero Section with Background Image */}
+      <section className="relative h-[550px] flex flex-col items-center justify-center">
+        {/* Background Image & Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1920" 
+            alt="Hero Background" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-slate-900/60"></div> {/* Dark Overlay */}
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 container px-4 text-center space-y-6">
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white drop-shadow-md">
+            Find Your Dream Car <br/>
+            <span className="text-blue-400">Without the Hassle</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          
+          <p className="text-xl text-slate-200 max-w-2xl mx-auto drop-shadow-sm">
+            We scan the entire Tunisian market (Automobile.tn, Tayara, etc.) to bring you the best deals in one place.
           </p>
+          
+          <div className="pt-6">
+            <SearchBar />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Value Proposition Section */}
+      <section className="py-20 bg-white dark:bg-slate-950">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Why use AutoScout?</h2>
+            <p className="text-slate-500 mt-2">We make buying a car simple and transparent.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Feature 1 */}
+            <div className="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800">
+              <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-4">
+                <Star className="h-6 w-6" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">All Sources</h3>
+              <p className="text-slate-600 dark:text-slate-400">
+                Stop checking 5 different websites. We aggregate everything for you in real-time.
+              </p>
+            </div>
+
+            {/* Feature 2 */}
+            <div className="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800">
+              <div className="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center mb-4">
+                <div className="font-bold text-xl">DT</div>
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Price Analysis</h3>
+              <p className="text-slate-600 dark:text-slate-400">
+                We analyze market prices to tell you if a deal is Great, Fair, or Overpriced.
+              </p>
+            </div>
+
+            {/* Feature 3 */}
+            <div className="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800">
+              <div className="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-4">
+                <ArrowRight className="h-6 w-6" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Direct Contact</h3>
+              <p className="text-slate-600 dark:text-slate-400">
+                No middlemen. We extract the seller's number so you can call them directly.
+              </p>
+            </div>
+          </div>
         </div>
-      </main>
+      </section>
+      
+      {/* Call to Action */}
+      <section className="py-20 bg-blue-600 text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-6">Ready to find your next ride?</h2>
+          <Link href="/browse">
+            <Button size="lg" className="bg-white text-blue-600 hover:bg-slate-100 text-lg px-8 h-14 rounded-full">
+              Browse Listings Now
+            </Button>
+          </Link>
+        </div>
+      </section>
+
     </div>
   );
 }

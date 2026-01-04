@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Project Name: AutoScout - The Tunisian Car Aggregator
 
-## Getting Started
+Overview:
+AutoScout is a centralized search engine designed to simplify the used car buying process in Tunisia. Instead of visiting multiple fragmented marketplaces, users can search, filter, and analyze listings from major platforms (Automobile.tn, Baniola) in one unified interface. The platform acts as a vertical search engine, driving traffic back to original sellers while providing enhanced data visualization for buyers.
 
-First, run the development server:
+Key Features:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+    Multi-Source Aggregation: Real-time server-side scraping of multiple listing sites using a unified data schema.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    Intelligent Parsing Engine: A custom-built parser that uses Heuristics and Regular Expressions to extract structured data (Price, Mileage, Year) from unstructured text descriptions when standard tables are missing.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+    Real-Time Price Estimator: An algorithm that analyzes live market data to calculate the Minimum, Maximum, and Average price for any specific car model, helping users spot good deals.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+    Advanced Filtering: Client-side filtering for Price Range, Fuel Type, Transmission, and Source Platform.
 
-## Learn More
+    Modern UI/UX: Built with a mobile-first approach, featuring Dark Mode support, glassmorphism effects, and smooth layout animations.
 
-To learn more about Next.js, take a look at the following resources:
+Technical Architecture:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    Framework: Next.js 15 (App Router) with TypeScript.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+    Data Fetching: API Routes acting as a proxy layer to perform server-side scraping with Cheerio.
 
-## Deploy on Vercel
+    State Management: TanStack Query (React Query) for caching, optimistic updates, and managing async scraping states.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+    Styling: Tailwind CSS with shadcn/ui components for an accessible, consistent design system.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    Optimization: Implements suppressHydrationWarning strategies to handle browser extension conflicts and utilizes Next.js Image Optimization for external assets.
+
+Challenges Solved:
+
+    Dynamic DOM Structures: The scraper adapts to different HTML layouts (e.g., distinguishing between "Pro Sellers" and private listings to avoid 404 errors).
+
+    Data Sanitization: Handling inconsistent currency formatting (TND vs DT) and extracting phone numbers buried in description text.
+
+    Legal/Ethical Compliance: Structured as a search index with direct canonical links to sources, ensuring fair use and traffic redirection.
