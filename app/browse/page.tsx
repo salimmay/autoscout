@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import CarCard from "@/components/domain/CarCard";
 import FiltersSidebar from "@/components/domain/FiltersSidebar";
 import { useQuery } from "@tanstack/react-query";
@@ -9,39 +10,35 @@ import { ScrapedCar } from "@/lib/scrapers";
 import { Button } from "@/components/ui/button"; 
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
+// Fetcher function
 const fetchCars = async (query: string, sources: string) => {
-  // Pass the sources param to the API
   const res = await fetch(`/api/cars?q=${query}&sources=${sources}`);
   if (!res.ok) throw new Error("Network response was not ok");
   return res.json();
 };
 
-export default function BrowsePage() {
+// --- 1. The Real Logic Component ---
+function BrowseContent() {
   const searchParams = useSearchParams();
   const query = searchParams.get("q") || "";
-  
   const sources = searchParams.get("sources") || "all";
   
-  // Get filter values from URL
+  // Filter values
   const minPrice = Number(searchParams.get("minPrice")) || 0;
   const maxPrice = Number(searchParams.get("maxPrice")) || 99999999;
   const fuelFilter = searchParams.get("fuel")?.split(",") || [];
   
   const { data: cars, isLoading, isError } = useQuery({
-    queryKey: ["cars", query, sources], // ✅ FIX 3: Add sources to cache key
-    queryFn: () => fetchCars(query, sources), // ✅ FIX 4: Pass sources to fetcher
+    queryKey: ["cars", query, sources],
+    queryFn: () => fetchCars(query, sources),
   });
 
-  // --- Client Side Filtering Logic ---
+  // Client Side Filtering Logic
   const filteredCars = cars?.filter((car: ScrapedCar) => {
-    // 1. Price Check
     const matchesPrice = car.price >= minPrice && car.price <= maxPrice;
-    
-    // 2. Fuel Check
     const matchesFuel = fuelFilter.length === 0 || fuelFilter.some(f => 
       car.fuel.toLowerCase().includes(f.toLowerCase())
     );
-
     return matchesPrice && matchesFuel;
   });
 
@@ -56,13 +53,12 @@ export default function BrowsePage() {
               {query ? `Results for "${query}"` : "Latest Listings"}
             </h1>
             <p className="text-slate-500 mt-1">
-              {/* Updated text to reflect multiple sources */}
               Sources: Automobile.tn & Baniola (Live Scrape)
             </p>
           </div>
         </div>
 
-        {/* Mobile Filter Toggle (Visible only on small screens) */}
+        {/* Mobile Filter Toggle */}
         <div className="lg:hidden mb-6">
           <Sheet>
             <SheetTrigger asChild>
@@ -81,7 +77,7 @@ export default function BrowsePage() {
         {/* Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           
-          {/* Desktop Sidebar (Hidden on mobile) */}
+          {/* Desktop Sidebar */}
           <aside className="hidden lg:block">
              <FiltersSidebar />
           </aside>
@@ -89,7 +85,6 @@ export default function BrowsePage() {
           {/* Results Area */}
           <div className="lg:col-span-3">
             
-            {/* Loading */}
             {isLoading && (
               <div className="flex flex-col items-center justify-center h-64 text-slate-500">
                 <Loader2 className="h-10 w-10 animate-spin mb-4 text-blue-600" />
@@ -97,7 +92,6 @@ export default function BrowsePage() {
               </div>
             )}
 
-            {/* Error */}
             {isError && (
               <div className="p-8 flex flex-col items-center text-center bg-red-50 text-red-600 rounded-xl border border-red-100">
                 <AlertCircle className="h-10 w-10 mb-2" />
@@ -105,7 +99,6 @@ export default function BrowsePage() {
               </div>
             )}
 
-            {/* Success */}
             {!isLoading && !isError && (
               <>
                 <div className="mb-4 text-sm text-slate-500">
@@ -137,5 +130,19 @@ export default function BrowsePage() {
         </div>
       </div>
     </div>
+  );
+}
+
+// --- 2. The Suspense Wrapper (Main Export) ---
+export default function BrowsePage() {
+  return (
+    // This boundary catches the "useSearchParams" requirement during build
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
+        <Loader2 className="h-10 w-10 animate-spin text-blue-600" />
+      </div>
+    }>
+      <BrowseContent />
+    </Suspense>
   );
 }
